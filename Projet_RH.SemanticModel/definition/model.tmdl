@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","HRDataset_v14"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table HRDataset_v14
+ref table DateTableTemplate_ffab270a-b7e7-4bf1-b643-800db3916a05
+ref table LocalDateTable_652017cd-fca7-458d-97db-26ea85c3fe00
+ref table LocalDateTable_49e34694-54a4-41fd-81c6-c68f317ee028
+ref table LocalDateTable_c3c73f00-f55e-4cea-85e2-0266cdb12541
+ref table LocalDateTable_6580e3d3-e485-4d85-8c7e-1846e216a201
+

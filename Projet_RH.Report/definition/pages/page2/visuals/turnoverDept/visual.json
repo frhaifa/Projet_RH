@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "turnoverDept",
+  "position": {
+    "x": 765,
+    "y": 200,
+    "z": 8000,
+    "height": 245,
+    "width": 495,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HRDataset_v14"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "HRDataset_v14.Department",
+              "nativeQueryRef": "Department",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HRDataset_v14"
+                    }
+                  },
+                  "Property": "Taux de Turnover"
+                }
+              },
+              "queryRef": "HRDataset_v14.Taux de Turnover",
+              "nativeQueryRef": "Taux de Turnover"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "HRDataset_v14"
+                  }
+                },
+                "Property": "Taux de Turnover"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Taux de turnover par département'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+relationship c0a433e7-9e99-45ad-89a1-5060513c533b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HRDataset_v14.DOB
+	toColumn: LocalDateTable_652017cd-fca7-458d-97db-26ea85c3fe00.Date
+
+relationship 2320bb97-432b-4158-bed9-15441cd0bdfb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HRDataset_v14.DateofHire
+	toColumn: LocalDateTable_49e34694-54a4-41fd-81c6-c68f317ee028.Date
+
+relationship 1b5b2fcd-acb9-4b3c-9523-6e7c4117f619
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HRDataset_v14.DateofTermination
+	toColumn: LocalDateTable_c3c73f00-f55e-4cea-85e2-0266cdb12541.Date
+
+relationship 5d920460-d74b-44bc-b013-923315846601
+	joinOnDateBehavior: datePartOnly
+	fromColumn: HRDataset_v14.LastPerformanceReview_Date
+	toColumn: LocalDateTable_6580e3d3-e485-4d85-8c7e-1846e216a201.Date
+

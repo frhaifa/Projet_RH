@@ -1,0 +1,338 @@
+table HRDataset_v14
+	lineageTag: b690550a-6fda-4e09-a825-eb1a65b0e04c
+
+	measure 'Effectif Total' = COUNTROWS(HRDataset_v14)
+		formatString: 0
+		lineageTag: dcb91ca0-0242-46dc-bf1b-3b104b757e6d
+
+	measure 'Employés Actifs' = CALCULATE([Effectif Total], HRDataset_v14[Termd] = 0)
+		formatString: 0
+		lineageTag: 41898423-87a3-4866-85ce-adb825387f94
+
+	measure Départs = CALCULATE([Effectif Total], HRDataset_v14[Termd] = 1)
+		formatString: 0
+		lineageTag: cde82fd9-067f-47db-8240-8673acba9526
+
+	measure 'Taux de Turnover' = DIVIDE([Départs], [Effectif Total])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 670d4d72-83ae-45dc-8d1c-732d5e0f4a88
+
+	measure 'Salaire Moyen' = AVERAGE(HRDataset_v14[Salary])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cb028f61-7185-444d-a862-9c63bd951eb9
+
+	measure 'Absences Moyennes' = AVERAGE(HRDataset_v14[Absences])
+		formatString: 0.0
+		lineageTag: dc927c15-5112-4bf6-aa0b-3f60fd7b2fb0
+
+	measure '% Femmes' = DIVIDE(CALCULATE([Effectif Total], HRDataset_v14[Sex] = "F"), [Effectif Total])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6fe5894a-1d11-4db0-9472-52811d784d32
+
+	measure 'Retards Moyens (30j)' = AVERAGE(HRDataset_v14[DaysLateLast30])
+		formatString: 0.00
+		lineageTag: d51a6fb5-4288-4c1d-8311-19315ecd06d3
+
+	measure 'Satisfaction Moyenne' = AVERAGE(HRDataset_v14[EmpSatisfaction])
+		formatString: 0.00
+		lineageTag: 7d506b1f-51ad-4790-995b-173a5119e7b0
+
+	column Employee_Name
+		dataType: string
+		lineageTag: dd20d50a-5d71-454a-9296-839b3f07da80
+		summarizeBy: none
+		sourceColumn: Employee_Name
+
+	column EmpID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bf6cc7c-5676-483c-b67d-ed270299854e
+		summarizeBy: count
+		sourceColumn: EmpID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarriedID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2de73bae-b5ea-44ec-97b1-aa676e6ac1eb
+		summarizeBy: count
+		sourceColumn: MarriedID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: d9ef301e-3797-41ac-aac2-d3b849a80a14
+		summarizeBy: count
+		sourceColumn: MaritalStatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column GenderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 785e2b8a-f655-44c3-9eca-ff29c74c134a
+		summarizeBy: count
+		sourceColumn: GenderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpStatusID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9eb0b254-490b-43ae-b1ee-9293d96e525e
+		summarizeBy: count
+		sourceColumn: EmpStatusID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeptID
+		dataType: int64
+		formatString: 0
+		lineageTag: e8d74151-7316-4540-bdbd-b38b7930f35b
+		summarizeBy: count
+		sourceColumn: DeptID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerfScoreID
+		dataType: int64
+		formatString: 0
+		lineageTag: a35a699c-7b37-4dd5-91ab-10fc8c890738
+		summarizeBy: count
+		sourceColumn: PerfScoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromDiversityJobFairID
+		dataType: int64
+		formatString: 0
+		lineageTag: 93614319-a0d9-4c87-9347-1756ef4afa9f
+		summarizeBy: count
+		sourceColumn: FromDiversityJobFairID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salary
+		dataType: int64
+		formatString: 0
+		lineageTag: b5588d0c-6de6-4cb0-b325-72187d85b83d
+		summarizeBy: sum
+		sourceColumn: Salary
+
+	column Termd
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d3278db-919e-4ab8-b252-447b78cf0f89
+		summarizeBy: sum
+		sourceColumn: Termd
+
+		annotation SummarizationSetBy = Automatic
+
+	column PositionID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a943a52-9ac0-42cb-bcf3-60728d9c7643
+		summarizeBy: count
+		sourceColumn: PositionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Position
+		dataType: string
+		lineageTag: 98ee39b1-9e04-4151-83c1-ad76bf0be77f
+		summarizeBy: none
+		sourceColumn: Position
+
+	column State
+		dataType: string
+		lineageTag: ec0283e9-56d2-435b-a1b1-e3c6f4a91c0c
+		summarizeBy: none
+		sourceColumn: State
+
+	column Zip
+		dataType: string
+		lineageTag: 92fce1f6-c8b8-47a3-bc55-6faf7128b2d9
+		summarizeBy: none
+		sourceColumn: Zip
+
+	column DOB
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f0cf5542-b060-4987-a0de-52ca13084b87
+		summarizeBy: none
+		sourceColumn: DOB
+
+		variation Variation
+			isDefault
+			relationship: c0a433e7-9e99-45ad-89a1-5060513c533b
+			defaultHierarchy: LocalDateTable_652017cd-fca7-458d-97db-26ea85c3fe00.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sex
+		dataType: string
+		lineageTag: ebf734b0-5d35-42dd-9c07-11f73081333d
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column MaritalDesc
+		dataType: string
+		lineageTag: 2986ae55-916d-4422-a083-916f7bbe9688
+		summarizeBy: none
+		sourceColumn: MaritalDesc
+
+	column CitizenDesc
+		dataType: string
+		lineageTag: cae8d8bc-a303-4324-8ad6-76fa3d22270c
+		summarizeBy: none
+		sourceColumn: CitizenDesc
+
+	column HispanicLatino
+		dataType: string
+		lineageTag: a92ef3ba-91e2-4ba7-950e-b726e7568431
+		summarizeBy: none
+		sourceColumn: HispanicLatino
+
+	column RaceDesc
+		dataType: string
+		lineageTag: d93c7984-afda-44a5-a611-4240b75dea23
+		summarizeBy: none
+		sourceColumn: RaceDesc
+
+	column DateofHire
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1e633344-65b3-4a41-bc3d-612c64154ae4
+		summarizeBy: none
+		sourceColumn: DateofHire
+
+		variation Variation
+			isDefault
+			relationship: 2320bb97-432b-4158-bed9-15441cd0bdfb
+			defaultHierarchy: LocalDateTable_49e34694-54a4-41fd-81c6-c68f317ee028.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateofTermination
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 98a8ebd5-2216-4715-b5c9-98929882017c
+		summarizeBy: none
+		sourceColumn: DateofTermination
+
+		variation Variation
+			isDefault
+			relationship: 1b5b2fcd-acb9-4b3c-9523-6e7c4117f619
+			defaultHierarchy: LocalDateTable_c3c73f00-f55e-4cea-85e2-0266cdb12541.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TermReason
+		dataType: string
+		lineageTag: 82fb9c68-7b96-4930-bd7d-a25601581e99
+		summarizeBy: none
+		sourceColumn: TermReason
+
+	column EmploymentStatus
+		dataType: string
+		lineageTag: e143eb8c-a3fa-437b-a45b-4bed221b5da6
+		summarizeBy: none
+		sourceColumn: EmploymentStatus
+
+	column Department
+		dataType: string
+		lineageTag: 2489b988-9bd3-46a5-adbd-d233cfedf09d
+		summarizeBy: none
+		sourceColumn: Department
+
+	column ManagerName
+		dataType: string
+		lineageTag: ba9d05f9-f5af-408a-bfb3-320575a85a11
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+	column ManagerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bf23bce-fff9-4c47-a9e7-fde00860bdd7
+		summarizeBy: count
+		sourceColumn: ManagerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecruitmentSource
+		dataType: string
+		lineageTag: e5d05b0f-c640-4d17-af32-1473279acd0f
+		summarizeBy: none
+		sourceColumn: RecruitmentSource
+
+	column PerformanceScore
+		dataType: string
+		lineageTag: f05bbdc5-169c-4c6e-823d-f44202a6ad14
+		summarizeBy: none
+		sourceColumn: PerformanceScore
+
+	column EngagementSurvey
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5d0f1a1a-4cc6-421a-a943-43e052685a35
+		summarizeBy: sum
+		sourceColumn: EngagementSurvey
+
+	column EmpSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 2290f33d-e20e-41e3-95ef-f3938a68add9
+		summarizeBy: sum
+		sourceColumn: EmpSatisfaction
+
+	column SpecialProjectsCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e8fa4b7-a6b3-4a45-b601-a687dc312dd1
+		summarizeBy: sum
+		sourceColumn: SpecialProjectsCount
+
+	column LastPerformanceReview_Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1517efee-432d-4252-8001-a8d49289065e
+		summarizeBy: none
+		sourceColumn: LastPerformanceReview_Date
+
+		variation Variation
+			isDefault
+			relationship: 5d920460-d74b-44bc-b013-923315846601
+			defaultHierarchy: LocalDateTable_6580e3d3-e485-4d85-8c7e-1846e216a201.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DaysLateLast30
+		dataType: int64
+		formatString: 0
+		lineageTag: 62a86f01-1aec-402f-b606-87ac09fa1715
+		summarizeBy: sum
+		sourceColumn: DaysLateLast30
+
+	column Absences
+		dataType: int64
+		formatString: 0
+		lineageTag: b62acb99-456c-49b7-b7e8-ada31b58785f
+		summarizeBy: sum
+		sourceColumn: Absences
+
+	partition HRDataset_v14 = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "HRDataset_v14.csv"), [Delimiter = ",", Columns = 36, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    TrimmedText = Table.TransformColumns(PromotedHeaders, {{"Employee_Name", Text.Trim, type text}, {"Position", Text.Trim, type text}, {"State", Text.Trim, type text}, {"Zip", Text.Trim, type text}, {"Sex", Text.Trim, type text}, {"MaritalDesc", Text.Trim, type text}, {"CitizenDesc", Text.Trim, type text}, {"HispanicLatino", Text.Trim, type text}, {"RaceDesc", Text.Trim, type text}, {"TermReason", Text.Trim, type text}, {"EmploymentStatus", Text.Trim, type text}, {"Department", Text.Trim, type text}, {"ManagerName", Text.Trim, type text}, {"RecruitmentSource", Text.Trim, type text}, {"PerformanceScore", Text.Trim, type text}}),
+				    EmptyToNull = Table.ReplaceValue(TrimmedText, "", null, Replacer.ReplaceValue, {"DateofTermination", "LastPerformanceReview_Date"}),
+				    ChangedType = Table.TransformColumnTypes(EmptyToNull, {{"Employee_Name", type text}, {"EmpID", Int64.Type}, {"MarriedID", Int64.Type}, {"MaritalStatusID", Int64.Type}, {"GenderID", Int64.Type}, {"EmpStatusID", Int64.Type}, {"DeptID", Int64.Type}, {"PerfScoreID", Int64.Type}, {"FromDiversityJobFairID", Int64.Type}, {"Salary", Int64.Type}, {"Termd", Int64.Type}, {"PositionID", Int64.Type}, {"Position", type text}, {"State", type text}, {"Zip", type text}, {"DOB", type date}, {"Sex", type text}, {"MaritalDesc", type text}, {"CitizenDesc", type text}, {"HispanicLatino", type text}, {"RaceDesc", type text}, {"DateofHire", type date}, {"DateofTermination", type date}, {"TermReason", type text}, {"EmploymentStatus", type text}, {"Department", type text}, {"ManagerName", type text}, {"ManagerID", Int64.Type}, {"RecruitmentSource", type text}, {"PerformanceScore", type text}, {"EngagementSurvey", type number}, {"EmpSatisfaction", Int64.Type}, {"SpecialProjectsCount", Int64.Type}, {"LastPerformanceReview_Date", type date}, {"DaysLateLast30", Int64.Type}, {"Absences", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+

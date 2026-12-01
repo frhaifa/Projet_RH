@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "recrutement",
+  "position": {
+    "x": 765,
+    "y": 460,
+    "z": 10000,
+    "height": 240,
+    "width": 495,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HRDataset_v14"
+                    }
+                  },
+                  "Property": "RecruitmentSource"
+                }
+              },
+              "queryRef": "HRDataset_v14.RecruitmentSource",
+              "nativeQueryRef": "RecruitmentSource",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HRDataset_v14"
+                    }
+                  },
+                  "Property": "Effectif Total"
+                }
+              },
+              "queryRef": "HRDataset_v14.Effectif Total",
+              "nativeQueryRef": "Effectif Total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "HRDataset_v14"
+                  }
+                },
+                "Property": "Effectif Total"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Effectif par source de recrutement'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
