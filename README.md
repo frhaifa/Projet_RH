@@ -5,7 +5,7 @@ It covers headcount, turnover, absenteeism, gender split and salaries by departm
 
 ## Report pages
 
-### 1. Vue d'ensemble (Overview)
+### 1. Overview
 - KPI cards: total headcount, active employees, turnover rate, average salary, average absences
 - Average salary by department
 - Gender split (donut chart)
