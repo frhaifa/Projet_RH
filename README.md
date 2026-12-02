@@ -39,18 +39,7 @@ Retards Moyens (30j) = AVERAGE(HRDataset_v14[DaysLateLast30])
 Satisfaction Moyenne = AVERAGE(HRDataset_v14[EmpSatisfaction])
 ```
 
-## Data preparation (Power Query)
-- Trimmed trailing spaces in text columns (for example `"M "` → `"M"` and `"Production       "` → `"Production"`)
-- Parsed US-format dates (`M/d/yyyy`) with the `en-US` locale
-- Converted empty termination dates to `null` (employees still active)
 
-## How to open
-1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows).
-2. Clone this repository.
-3. Open `Projet_RH.pbip`.
-4. If you cloned somewhere other than `C:\power-bI\Projet_RH`, go to **Home → Transform data → Edit parameters**
-   and set **DataFolder** to the full path of this repo's `data\` folder, ending with a backslash.
-5. Click **Refresh**.
 
 The project uses the Power BI Project format (`.pbip`), so the report and the model are stored as text files
 (PBIR JSON and TMDL) that can be versioned with Git.
